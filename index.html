@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Temporizador Pomodoro minimalista para concentrarte y descansar mejor." />
+  <title>Pomodoro · Concéntrate</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" data-mode="focus">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Pomodoro</span>
+      </div>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="Abrir ajustes" title="Ajustes">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <nav class="modes" role="tablist" aria-label="Modo del temporizador">
+      <button class="mode active" role="tab" aria-selected="true" data-mode="focus" type="button">Enfoque</button>
+      <button class="mode" role="tab" aria-selected="false" data-mode="short" type="button">Descanso corto</button>
+      <button class="mode" role="tab" aria-selected="false" data-mode="long" type="button">Descanso largo</button>
+    </nav>
+
+    <section class="timer">
+      <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+        <circle class="ring-bg" cx="150" cy="150" r="132" />
+        <circle class="ring-fg" cx="150" cy="150" r="132" />
+      </svg>
+      <div class="timer-content">
+        <div id="timeDisplay" class="time">25:00</div>
+        <div id="statusText" class="status" aria-live="polite">Listo para concentrarte</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="primaryBtn" class="btn btn-primary" type="button">Iniciar</button>
+      <button id="resetBtn" class="btn btn-ghost" type="button">Reiniciar</button>
+      <button id="skipBtn" class="btn btn-ghost" type="button">Saltar</button>
+    </div>
+
+    <footer class="session-bar">
+      <div class="session-info">
+        <span class="session-label">Sesión <strong id="sessionCount">1</strong> de <span id="roundsTotal">4</span></span>
+        <div id="dots" class="dots" aria-hidden="true"></div>
+      </div>
+      <p class="hint">Espacio para iniciar/pausar · R reiniciar · S saltar</p>
+    </footer>
+  </main>
+
+  <dialog id="settingsDialog" class="settings">
+    <form method="dialog" id="settingsForm">
+      <h2>Ajustes</h2>
+      <div class="field">
+        <label for="focusMin">Enfoque (min)</label>
+        <input id="focusMin" name="focus" type="number" min="1" max="120" step="1" />
+      </div>
+      <div class="field">
+        <label for="shortMin">Descanso corto (min)</label>
+        <input id="shortMin" name="short" type="number" min="1" max="60" step="1" />
+      </div>
+      <div class="field">
+        <label for="longMin">Descanso largo (min)</label>
+        <input id="longMin" name="long" type="number" min="1" max="90" step="1" />
+      </div>
+      <div class="field">
+        <label for="roundsInput">Sesiones antes del descanso largo</label>
+        <input id="roundsInput" name="rounds" type="number" min="1" max="12" step="1" />
+      </div>
+      <label class="checkbox">
+        <input id="soundToggle" name="sound" type="checkbox" />
+        <span>Sonido al terminar</span>
+      </label>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" id="cancelBtn" type="button">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
